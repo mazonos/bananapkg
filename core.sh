@@ -69,7 +69,7 @@ _MSG_DADDY()
         "#bananapkg in silicon valley already."
         "La Revolution del Brazil"
         "Rich Package"
-		    "1+1=Banana"
+	"1+1=Banana"
         "I see bananas! how often? All the time"
         "I never lost control baby *.*"
         "You and I are bananas."
@@ -109,33 +109,9 @@ _SPINNER()
 	local color="$cyan" # Cor inicial
 
 	# O que vai ser mostrado?
-    spin=(
-    	'Banana wait.'
-    	'bAnana wait.'
-    	'baNana wait.'
-    	'banAna wait.'
-    	'banaNa wait.'
-    	'bananA wait.'
-    	'banana Wait.'
-    	'banana wAit.'
-    	'banana waIt.'
-    	'banana waiT.'
-    	'banana wait..'
-    	'banana wait...'
-    	'banana wait....'
-    	'banana wait.....'
-      'banana wait.....G'
-      'banana wait.....gO'
-      'banana wait.....go'
-      'banana wait.....go '
-      'banana wait.....go C'
-      'banana wait.....go cO'
-      'banana wait.....go coF'
-      'banana wait.....go cofF'
-      'banana wait.....go coffE'
-    )
+      	base_string='banana wait.....go coffe'
 
-    while :; do
+    	while :; do
 		# Cores aleatorias
 		[[ "$inc" -gt '22' ]] && color="${red}"
 		[[ "$inc" -gt '44' ]] && color="${blue}"
@@ -143,8 +119,20 @@ _SPINNER()
 		[[ "$inc" -gt '88' ]] && color="${yellow}"
 		[[ "$inc" -gt '110' ]] && color="${white}"
 		# Imprimindo
-        for i in "${spin[@]}"; do
-            echo -ne "${color}\r$i${end}"
+	for ((i=0; i<${#base_string}; i++)); do
+	    if [[ $i -lt 12 || $i -gt 16 ]]; then
+		if [[ $i -gt 16 ]]; then
+			limit=${#base_string}
+		elif [[ $i -lt 12 ]]; then
+			limit=12
+		fi
+		c="${base_string:$i:1}"
+		str="${base_string:0:$i}${c^^}${base_string:$((i+1)):$limit}"
+		unset c
+	    elif [[ $i -lt 16 ]]; then
+		str=${base_string:0:$i}
+	    fi
+            echo -ne "${color}\r$str${end}"
 			sleep 0.1s
 			inc=$(($inc + 1))
         done
