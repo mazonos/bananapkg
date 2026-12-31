@@ -4,9 +4,8 @@
 #
 #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-_HELP_US()
-{
-    cat <<EOF
+_HELP_US() {
+	cat <<EOF
 banana - Low level package manager
 banana [OPTION] [ARCHIVE]
 
