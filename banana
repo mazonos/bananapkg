@@ -107,11 +107,13 @@ case "$1" in
 		# espaços entre outras coisas, não pode continuar.
 		_NAME_FORMAT_PKG "$1" || exit 1
 
-		# Verificando quantos '-' existem e fazendo contagem
-		# com _WC
-		check_var="$(printf '%s\n' ${1//[a-zA-Z0-9._|\\()@#\!~%;:]/ })"
-		check_var="$(_WC ${check_var})"
-		if [[ $check_var -lt '2' || $check_var -gt '2' ]]; then
+		# Verificando quantos '-' existem por meio de quantas
+		# partes eles dividem. Só pode haver dois '-' e, logo,
+		# o nome do pacote só pode ter três partes: o nome,
+		# a versão e a revisão.
+		# A propósito, isso não deveria estar na _NAME_FORMAT_PKG()?
+		IFS='-' read -a check_var <<< "$1"
+		if [[ ${#check_var[@]} != 3 ]]; then
 			echo -e "${red}[Error!]${end} Unexpected ' - ' Count."
 			echo -e "USE ONLY TWO ' ${red}-${end} ' In the name of your package."
 			echo -e "EXAMPLE the perfect format: ${blue}leafpad${end}-${blue}2.6.8${end}-${blue}3${end}.${blue}mz${end}"
@@ -134,9 +136,8 @@ case "$1" in
 		# Verificando se tem traços '-' a mais
 		# E dando um sermão ;D
 
-		check_var="$(printf '%s\n' ${1//[a-zA-Z0-9._|\\()@#\!~%;:]/ })"
-		check_var="$(_WC ${check_var})"
-		if [[ -n $1 ]] && [[ $check_var -lt '2' || $check_var -gt '2' ]]; then
+		IFS='-' read -a check_var <<< "$1"
+		if [[ -n $1 ]] && [[ ${#check_var[@]} != 3 ]]; then
 			echo -e "${red}[ERROR]${end} OPS! Could not generate file desc..."
 			echo -e "The Perfect Format name is: banana -g ${blue}name-version-build${end}"
 			echo "EXAMPLES:"
